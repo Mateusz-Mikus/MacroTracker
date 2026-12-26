@@ -205,6 +205,27 @@ public class MacroController {
     }
 
 
+    @Operation(summary = "Usuń porcję z dziennika")
+
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Usunięto porcję"),
+            @ApiResponse(responseCode = "400", description = "Brak lub błędny parametr portionId"),
+            @ApiResponse(responseCode = "404", description = "Nie znaleziono porcji")
+    })
+
+    @DeleteMapping("/porcje")
+    public ResponseEntity<Void> deletePortion(@RequestParam Long portionId) {
+
+        boolean deleted = portionService.deletePortion(portionId);
+
+        if (!deleted) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+
     @Operation(
             summary = "Rejestracja użytkownika",
             description = "Tworzy nowego użytkownika i zwraca go z nadanym ID"

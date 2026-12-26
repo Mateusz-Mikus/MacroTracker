@@ -39,4 +39,16 @@ public class PortionService {
         Portion newPortion = new Portion(foundProduct, weight, todayLog);
         return portionRepository.save(newPortion);
     }
+
+    @Transactional
+    public boolean deletePortion(Long portionId) {
+        Portion portion = portionRepository.findById(portionId).orElse(null);
+
+        if (portion == null) {
+            return false;
+        }
+
+        portionRepository.delete(portion);
+        return true;
+    }
 }
